@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListSection from '../../components/ListSection.astro';
+import LogItem from '../../components/LogItem.astro';
+import { getLog } from '../../lib/log';
+
+const years = Map.groupBy(await getLog(), (entry) => entry.data.date.getUTCFullYear());
+---
+
+<Base title="記録">
+  <h1 class="serif page-title">記録</h1>
+
+  {
+    [...years].map(([year, entries]) => (
+      <ListSection title={`${year}年`}>
+        {entries.map((entry) => <LogItem entry={entry} />)}
+      </ListSection>
+    ))
+  }
+</Base>

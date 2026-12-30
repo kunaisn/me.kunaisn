@@ -1,0 +1,10 @@
+minimumReleaseAge: 10080 # 7日（分）
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - chokidar@4.0.3 # firebase-tools が使う。CLI の版を上げるときに、不要なら消す
+blockExoticSubdeps: true
+strictDepBuilds: true
+allowBuilds:
+  sharp: false

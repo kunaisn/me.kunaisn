@@ -1,0 +1,115 @@
+---
+// 「u」に飲み物が入る大きいロゴ。ライトはコーヒー、ダークはウイスキー。1ページに1つだけ置く
+import LogoLetters from './LogoLetters.astro';
+---
+
+<svg class="pour-logo" viewBox="0 40 760 161" width="232" height="49" aria-hidden="true">
+  <clipPath id="glass">
+    <path d="M27 96H83V160C78 180 66 190 50 190C37 190 27 181 27 160Z"></path>
+  </clipPath>
+  <g transform="translate(136)">
+    <rect class="stream" x="51" y="30" width="8" height="158" rx="4"></rect>
+    <g clip-path="url(#glass)">
+      <g class="liquid">
+        <rect class="body" x="-40" y="138" width="190" height="130"></rect>
+        <rect class="foam" x="-40" y="138" width="190" height="9"></rect>
+        <rect class="ice" x="-13" y="-13" width="26" height="26" rx="5" transform="translate(53 152) rotate(-16)"></rect>
+      </g>
+    </g>
+  </g>
+  <LogoLetters />
+</svg>
+
+<style>
+  /* 色だけで飲み物が決まるので、JavaScript がなくても昼夜で入れ替わる */
+  .pour-logo {
+    --body: light-dark(#94592c, #d99a4e);
+    --foam: light-dark(#ecc592, transparent);
+    --ice: light-dark(transparent, rgb(255 255 255 / 0.55));
+    display: block;
+    overflow: visible;
+  }
+  .pour-logo[data-drink='coffee'] {
+    --body: #94592c;
+    --foam: #ecc592;
+    --ice: transparent;
+  }
+  .pour-logo[data-drink='whisky'] {
+    --body: #d99a4e;
+    --foam: transparent;
+    --ice: rgb(255 255 255 / 0.55);
+  }
+  .body {
+    fill: var(--body);
+  }
+  .foam {
+    fill: var(--foam);
+  }
+  .ice {
+    fill: var(--ice);
+  }
+  .stream {
+    fill: var(--body);
+    opacity: 0;
+  }
+</style>
+
+<script>
+  type Drink = 'coffee' | 'whisky';
+
+  const root = document.documentElement;
+  const glass = document.querySelector<SVGSVGElement>('.pour-logo')!;
+  const liquid = glass.querySelector<SVGGElement>('.liquid')!;
+  const stream = glass.querySelector<SVGRectElement>('.stream')!;
+  const osDark = matchMedia('(prefers-color-scheme: dark)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const below = 'translateY(76px)';
+
+  const themeDrink = (): Drink =>
+    (root.dataset.theme ?? (osDark.matches ? 'dark' : 'light')) === 'dark' ? 'whisky' : 'coffee';
+
+  let current = themeDrink();
+
+  const show = (drink: Drink) => {
+    glass.dataset.drink = drink;
+  };
+
+  const pour = async () => {
+    const next = themeDrink();
+    if (next === current) return;
+    current = next;
+
+    // 注いでいる途中なら、今の高さから続ける
+    const level = getComputedStyle(liquid).transform;
+    for (const a of glass.getAnimations({ subtree: true })) a.cancel();
+    if (calm.matches) return show(next);
+
+    try {
+      await liquid.animate([{ transform: level }, { transform: below }], {
+        duration: 320,
+        easing: 'ease-in',
+      }).finished;
+    } catch {
+      return; // 飲み干す前に、もう一度切り替わった
+    }
+    show(next);
+
+    stream.animate(
+      [
+        { opacity: 1, clipPath: 'inset(0 0 100% 0)' },
+        { opacity: 1, clipPath: 'inset(0)', offset: 0.22 },
+        { opacity: 1, clipPath: 'inset(0)', offset: 0.78 },
+        { opacity: 1, clipPath: 'inset(100% 0 0 0)' },
+      ],
+      900,
+    );
+    liquid.animate(
+      [{ transform: below }, { transform: below, offset: 0.15 }, { transform: 'none' }],
+      { duration: 950, easing: 'ease-out' },
+    );
+  };
+
+  show(current);
+  new MutationObserver(pour).observe(root, { attributeFilter: ['data-theme'] });
+  osDark.addEventListener('change', pour);
+</script>

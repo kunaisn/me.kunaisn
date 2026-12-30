@@ -1,0 +1,79 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6efe6, #1b1513);
+  --surface: light-dark(#fffaf3, #261e1b);
+  --line: light-dark(#e3d6c6, #3a2f2a);
+  --text: light-dark(#2a201c, #f1e8de);
+  --muted: light-dark(#6b5a4e, #bba999);
+  --pink: #e8578a;
+  --pink-text: light-dark(#b42a5e, #f58bb0);
+  --pink-soft: light-dark(#fbe4ec, #3a2029);
+  --pink-line: light-dark(#efb3c8, #6b3047);
+  --amber: light-dark(#c98a3e, #d99a4e);
+  --amber-text: light-dark(#8a5410, #e6ad66);
+
+  --serif: 'Zen Old Mincho', serif;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--pink-text);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pink-text);
+  outline-offset: 2px;
+}
+
+.serif {
+  font-family: var(--serif);
+  font-weight: 900;
+}
+
+.page-title {
+  margin: 0;
+  padding-top: 56px;
+  font-size: 38px;
+}
+
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.tag {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber-text);
+}

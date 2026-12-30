@@ -1,0 +1,196 @@
+---
+import Base from '../layouts/Base.astro';
+import LogItem from '../components/LogItem.astro';
+import PourLogo from '../components/PourLogo.astro';
+import { getLog } from '../lib/log';
+
+const latest = (await getLog()).slice(0, 3);
+
+const skills = [
+  { label: '言語', items: ['Python', 'Go'] },
+  { label: 'データ・検索', items: ['BigQuery', 'Airflow', 'Elasticsearch'] },
+  { label: 'インフラ', items: ['GKE', 'Cloud Run', 'Terraform', 'Argo CD'] },
+];
+const links = [
+  { name: 'Qiita', href: 'https://qiita.com/kunaisn' },
+  { name: 'GitHub', href: 'https://github.com/kunaisn' },
+];
+---
+
+<Base>
+  <section class="hero">
+    <p class="role">ソフトウェアエンジニア</p>
+    <h1>kunaisn</h1>
+    <PourLogo />
+
+    <dl class="facts">
+      <div>
+        <dt>スキル</dt>
+        <dd class="skills">
+          {
+            skills.map((g) => (
+              <div>
+                <span class="muted label">{g.label}</span>
+                <span class="chips">
+                  {g.items.map((s) => (
+                    <span class="chip skill">{s}</span>
+                  ))}
+                </span>
+              </div>
+            ))
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>リンク</dt>
+        <dd class="links">
+          {
+            links.map((l) => (
+              <a href={l.href} rel="me">
+                {l.name}
+              </a>
+            ))
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>好きなもの</dt>
+        <dd class="likes">
+          <span class="chip like">コーヒー</span>
+          <span class="chip like">ウイスキー</span>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="latest">
+    <div class="head">
+      <h2 class="serif">最近の記録</h2>
+      <a href="/log/">すべての記録 →</a>
+    </div>
+    <ul>{latest.map((entry) => <LogItem entry={entry} />)}</ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .role {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--pink-text);
+    letter-spacing: 0.08em;
+  }
+  /* 名前は下のロゴで見せ、文字は読み上げと検索のために残す */
+  h1 {
+    position: absolute;
+    margin: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .facts {
+    margin: 6px 0 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 20px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    flex: 0 0 96px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    flex: 1 1 420px;
+    min-width: 0;
+    font-size: 15px;
+  }
+  .label {
+    flex: 0 0 88px;
+    margin-right: 4px;
+    font-size: 13px;
+  }
+  .skills {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .skills > div {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .chips {
+    flex: 1;
+    min-width: 0;
+  }
+  .chips,
+  .likes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .links a {
+    padding: 8px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .chip {
+    padding: 4px 12px;
+    border: 1px solid;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  .skill {
+    border-color: var(--pink-line);
+    background: var(--pink-soft);
+    font-weight: 500;
+  }
+  .like {
+    border-color: var(--amber-text);
+    color: var(--amber-text);
+  }
+  .latest {
+    margin-top: 64px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 26px;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+</style>

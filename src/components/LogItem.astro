@@ -1,0 +1,61 @@
+---
+import { formatDate, linkOf, type LogEntry } from '../lib/log';
+
+interface Props {
+  entry: LogEntry;
+}
+
+const { entry } = Astro.props;
+const link = linkOf(entry);
+const Row = link ? 'a' : 'div';
+---
+
+<li class="item">
+  <Row class="row" href={link?.href}>
+    <span class="date muted">{formatDate(entry)}</span>
+    <span class="tag">{entry.data.tag}</span>
+    <span class="body">
+      <span class="title">{entry.data.title}</span>
+      {link && <span class="dest muted">{link.label}</span>}
+    </span>
+  </Row>
+</li>
+
+<style>
+  .item {
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 80px 32px minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 16px;
+    padding: 16px 0;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .date {
+    font-size: 14px;
+  }
+  .body {
+    line-height: 1.7;
+  }
+  .dest {
+    margin-left: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  a.row:hover .title {
+    text-decoration: underline;
+  }
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: auto 1fr;
+      row-gap: 4px;
+    }
+    .body {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

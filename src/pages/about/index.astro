@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListSection from '../../components/ListSection.astro';
+
+const sections = [
+  {
+    title: '経歴',
+    rows: [
+      { when: '2025年4月〜', what: '株式会社インティメート・マージャー エンジニア職' },
+      { when: '2025年3月', what: '工学部情報工学科 卒業' },
+      { when: '2023年10月〜2025年3月', what: '受託開発のアルバイト' },
+    ],
+  },
+  {
+    title: '資格',
+    rows: [
+      { when: '2026年10月', what: 'Google Cloud Professional Cloud Architect' },
+      { when: '2023年12月', what: '応用情報技術者' },
+    ],
+  },
+];
+---
+
+<Base
+  title="略歴"
+  description="ソフトウェアエンジニア kunaisn の略歴。経歴と資格。"
+>
+  <h1 class="serif page-title">略歴</h1>
+
+  {
+    sections.map((s) => (
+      <ListSection title={s.title}>
+        {s.rows.map((r) => (
+          <li>
+            <span class="muted when">{r.when}</span>
+            <span class="what">{r.what}</span>
+          </li>
+        ))}
+      </ListSection>
+    ))
+  }
+</Base>
+
+<style>
+  li {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .when {
+    font-size: 14px;
+  }
+  .what {
+    line-height: 1.7;
+  }
+  @media (max-width: 640px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
